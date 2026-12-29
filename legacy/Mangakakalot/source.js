@@ -1,3 +1,25 @@
+// Paperback 0.6 -> 0.8 legacy API shim (added 2026-12-28)
+var createRequestManager = function(o){ return App.createRequestManager(o); };
+var createRequestObject = function(o){ return App.createRequest(o); };
+var createManga = function(o){ var id=o.id; var info={}; for(var k in o){ if(k!=='id') info[k]=o[k]; } return App.createSourceManga({id:id, mangaInfo:App.createMangaInfo(info)}); };
+var createChapter = function(o){ return App.createChapter(o); };
+var createChapterDetails = function(o){ return App.createChapterDetails(o); };
+var createIconText = function(o){ return o; };
+var createMangaTile = function(o){ return App.createPartialSourceManga({mangaId:o.id, image:o.image, title:(o.title&&o.title.text)||o.title||'', subtitle:(o.subtitleText&&o.subtitleText.text)||o.subtitleText||undefined}); };
+var createPagedResults = function(o){ return App.createPagedResults(o); };
+var createHomeSection = function(o){ return App.createHomeSection({id:o.id, title:o.title, containsMoreItems:!!o.view_more, type:o.type}); };
+var createTag = function(o){ return App.createTag(o); };
+var createTagSection = function(o){ return App.createTagSection(o); };
+var createTagSectionForNamespace = function(o){ return App.createTagSection(o); };
+var createMangaUpdates = function(o){ return o; };
+var createSourceStateManager = function(o){ var store={}; return {store:async function(k,v){store[k]=v;}, retrieve:async function(k){return store[k]!==undefined?store[k]:null;}}; };
+var createCookie = function(o){ return o; };
+var createForm = function(o){ return o; };
+var createSection = function(o){ return o; };
+var createButton = function(o){ return o; };
+var createNavigationButton = function(o){ return o; };
+var createInputField = function(o){ return o; };
+var createSelect = function(o){ return o; };
 (function(f){if(typeof exports==="object"&&typeof module!=="undefined"){module.exports=f()}else if(typeof define==="function"&&define.amd){define([],f)}else{var g;if(typeof window!=="undefined"){g=window}else if(typeof global!=="undefined"){g=global}else if(typeof self!=="undefined"){g=self}else{g=this}g.Sources = f()}})(function(){var define,module,exports;return (function(){function r(e,n,t){function o(i,f){if(!n[i]){if(!e[i]){var c="function"==typeof require&&require;if(!f&&c)return c(i,!0);if(u)return u(i,!0);var a=new Error("Cannot find module '"+i+"'");throw a.code="MODULE_NOT_FOUND",a}var p=n[i]={exports:{}};e[i][0].call(p.exports,function(r){var n=e[i][1][r];return o(n||r)},p,p.exports,r,e,n,t)}return n[i].exports}for(var u="function"==typeof require&&require,i=0;i<t.length;i++)o(t[i]);return o}return r})()({1:[function(require,module,exports){
 
 },{}],2:[function(require,module,exports){
